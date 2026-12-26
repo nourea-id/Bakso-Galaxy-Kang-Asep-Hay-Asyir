@@ -1,1 +1,0 @@
-# Bakso-Galaxy-Kang-Asep-Hay-Asyir
