@@ -1,1 +1,578 @@
-# Bakso-Galaxy-Kang-Asep-Hay-Asyir
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bakso Galaxy Kang Asep Hay Asyir</title>
+<style>
+:root {
+  --dark:#29251f;
+  --gold:#c99b55;
+  --cream:#fffaf1;
+  --soft:#f3eadb;
+  --text:#352f28;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--text);
+}
+header {
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:38px 16px;
+}
+header h1 {
+  color:#f1ce91;
+  font-family:Georgia,serif;
+  font-size:30px;
+  margin:0 0 9px;
+}
+header p {margin:5px;color:#eee0c9}
+.hero {
+  padding:25px 16px;
+  text-align:center;
+  background:#eee1cc;
+}
+.hero h2 {font-family:Georgia,serif;margin:0 0 8px}
+.container {max-width:1000px;margin:auto;padding:20px 14px}
+h2.section-title {
+  font-family:Georgia,serif;
+  border-bottom:2px solid var(--gold);
+  padding-bottom:10px;
+}
+.categories {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:12px 0;
+}
+.categories button {
+  border:1px solid var(--gold);
+  background:white;
+  border-radius:25px;
+  padding:10px 16px;
+  white-space:nowrap;
+  color:var(--dark);
+  cursor:pointer;
+}
+.categories button.active {
+  background:var(--dark);
+  color:white;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+.card {
+  background:white;
+  border:1px solid #eadcc7;
+  border-radius:13px;
+  padding:16px;
+  box-shadow:0 3px 10px #00000008;
+}
+.card h3 {margin:0 0 7px;font-size:17px}
+.card p {font-size:13px;color:#766b5d;line-height:1.5;min-height:20px}
+.price {font-weight:bold;color:#9b682b;margin:10px 0}
+select,input,textarea {
+  width:100%;
+  padding:11px;
+  border:1px solid #d9cbb7;
+  border-radius:8px;
+  background:white;
+  font-size:14px;
+  margin:6px 0 10px;
+  color:var(--text);
+}
+button {font-family:inherit}
+.add-btn,.main-btn {
+  background:var(--dark);
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:12px;
+  width:100%;
+  cursor:pointer;
+  font-weight:bold;
+}
+.add-btn:hover,.main-btn:hover {background:#59452e}
+.cart {
+  background:white;
+  border:1px solid #e7d8c1;
+  padding:18px;
+  border-radius:13px;
+  margin-top:30px;
+}
+.cart-item {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  border-bottom:1px solid #eee4d7;
+  padding:12px 0;
+  font-size:14px;
+}
+.remove {
+  border:0;
+  background:#f7e8e2;
+  color:#a33;
+  border-radius:6px;
+  padding:5px 9px;
+}
+.total {
+  text-align:right;
+  font-size:20px;
+  font-weight:bold;
+  color:#94652e;
+  margin:18px 0;
+}
+.form-box {
+  background:white;
+  padding:18px;
+  border:1px solid #e7d8c1;
+  border-radius:13px;
+  margin-top:22px;
+}
+.form-box h2 {font-family:Georgia,serif}
+label {font-size:14px;font-weight:bold}
+.hidden {display:none!important}
+.note {font-size:12px;color:#766b5d;line-height:1.5}
+footer {
+  background:var(--dark);
+  color:#eee0c9;
+  text-align:center;
+  padding:25px 15px;
+  margin-top:35px;
+  font-size:13px;
+  line-height:1.7;
+}
+.wa-btn {
+  display:block;
+  text-decoration:none;
+  text-align:center;
+  background:#188c52;
+  color:white;
+  padding:14px;
+  border-radius:9px;
+  margin-top:10px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>BAKSO GALAXY</h1>
+  <h2 style="font-size:18px;letter-spacing:2px;margin:0">
+    KANG ASEP HAY ASYIR
+  </h2>
+  <p>Bakso • Mie Ayam • Asian Kitchen</p>
+</header>
+
+<div class="hero">
+  <h2>Selamat Datang!</h2>
+  <p>Nikmati aneka bakso, mie ayam, dan hidangan Asian Kitchen favoritmu.</p>
+  <p>Silakan pilih menu dan pesan dengan mudah.</p>
+</div>
+
+<main class="container">
+
+<h2 class="section-title">Our Menu</h2>
+
+<div class="categories" id="categories">
+  <button class="active" onclick="showCategory('all',this)">Semua</button>
+  <button onclick="showCategory('bakso',this)">Bakso</button>
+  <button onclick="showCategory('family',this)">Bakso Family</button>
+  <button onclick="showCategory('mie',this)">Mie Ayam</button>
+  <button onclick="showCategory('addon',this)">Add-on</button>
+  <button onclick="showCategory('minuman',this)">Minuman</button>
+  <button onclick="showCategory('asian',this)">Asian Kitchen</button>
+</div>
+
+<div id="menu" class="grid"></div>
+
+<section class="cart">
+  <h2 class="section-title">Keranjang Pesanan</h2>
+  <div id="cartItems">
+    <p class="note">Belum ada pesanan. Silakan pilih menu terlebih dahulu.</p>
+  </div>
+  <div class="total" id="total">Total: 0 LE</div>
+  <button class="main-btn" onclick="goToForm()">Lanjutkan Pesanan</button>
+</section>
+
+<section class="form-box hidden" id="orderForm">
+  <h2>Data Pemesan</h2>
+  <p class="note">Silakan isi data berikut dengan benar.</p>
+
+  <form id="customerForm">
+    <label>Nama lengkap</label>
+    <input id="customerName" required placeholder="Nama kamu">
+
+    <label>Nomor telepon Mesir</label>
+    <input id="phone" type="tel" required placeholder="Contoh: 010xxxxxxxx">
+
+    <label>Nomor WhatsApp</label>
+    <input id="whatsapp" type="tel" required placeholder="Nomor WhatsApp aktif">
+
+    <label>Jenis pemesanan</label>
+    <select id="orderType" required onchange="changeOrderType()">
+      <option value="">Pilih jenis pemesanan</option>
+      <option value="Dine in">Dine in</option>
+      <option value="Takeaway">Takeaway</option>
+      <option value="Uber / Tawseel">Uber / Tawseel</option>
+    </select>
+
+    <div id="arrivalBox" class="hidden">
+      <label>Jam kedatangan</label>
+      <input id="arrivalTime" type="time">
+    </div>
+
+    <div id="pickupBox" class="hidden">
+      <label>Jam pengambilan</label>
+      <input id="pickupTime" type="time">
+    </div>
+
+    <div id="addressBox" class="hidden">
+      <h3>Alamat Pengantaran</h3>
+
+      <label>Nama Imaro / Emara</label>
+      <input id="emara" placeholder="Nama imaro">
+
+      <label>Nama jalan</label>
+      <input id="street" placeholder="Nama jalan">
+
+      <label>Nomor syakoh</label>
+      <input id="building" placeholder="Nomor syakoh">
+
+      <label>Nomor syakoh Imaro</label>
+      <input id="emaraBuilding" placeholder="Nomor syakoh imaro">
+
+      <label>Lantai berapa?</label>
+      <input id="floor" placeholder="Contoh: Lantai 3">
+
+      <label>Detail alamat / patokan</label>
+      <textarea id="details" rows="2" placeholder="Petunjuk lokasi tambahan"></textarea>
+    </div>
+
+    <label>Metode pembayaran</label>
+    <select id="payment" required>
+      <option value="">Pilih pembayaran</option>
+      <option value="Cash">Cash</option>
+      <option value="Transfer">Transfer</option>
+    </select>
+
+    <label>Catatan tambahan (opsional)</label>
+    <textarea id="notes" rows="3" placeholder="Contoh: Tidak pedas, kuah dipisah, dll."></textarea>
+
+    <p class="note">
+      Periksa kembali pesanan dan data sebelum mengirim ke WhatsApp.
+    </p>
+
+    <button type="submit" class="main-btn">Kirim Pesanan ke WhatsApp</button>
+  </form>
+
+  <div id="waResults"></div>
+</section>
+
+</main>
+
+<footer>
+  <h3 style="color:#f1ce91">BAKSO GALAXY</h3>
+  Kang Asep Hay Asyir<br>
+  Terima kasih telah memesan!<br>
+  Selamat menikmati hidangan kami ❤️
+</footer>
+
+<script>
+const WA_BAKSO = "201014373205";
+const WA_ASIAN = "201030151061";
+
+const products = [
+  // BAKSO
+  {name:"Bakso Biasa",cat:"bakso",prices:{L:100,XL:130}},
+  {name:"Bakso Ayam",cat:"bakso",prices:{L:130,XL:150}},
+  {name:"Bakso Telur",cat:"bakso",prices:{L:130,XL:150}},
+  {name:"Bakso Tahu",cat:"bakso",prices:{L:130,XL:150}},
+  {name:"Bakso Kikil / Urat",cat:"bakso",prices:{L:130,XL:150}},
+  {name:"Bakso Gajih / Lemak",cat:"bakso",prices:{L:130,XL:150}},
+  {name:"Bakso Mozzarella",cat:"bakso",prices:{L:130,XL:150}},
+  {name:"Bakso Mercon",cat:"bakso",prices:{L:130,XL:150}},
+  {name:"Bakso Mafrum",cat:"bakso",prices:{L:130,XL:150}},
+  {name:"Bakso Mawar",cat:"bakso",prices:{L:130,XL:150}},
+  {name:"Bakso Komplit",cat:"bakso",prices:{L:150,XL:180}},
+  {name:"Bakso Beranak",cat:"bakso",prices:{L:160,XL:190}},
+  {name:"Bakso Mangkok Jumbo",cat:"bakso",prices:{Jumbo:230}},
+
+  // FAMILY
+  {name:"Bakso Beranak Family L",cat:"family",description:"Untuk 5 orang",prices:{Family:9000}},
+  {name:"Bakso Beranak Family XL",cat:"family",description:"Untuk 10 orang",prices:{Family:1500}},
+  {name:"Bakso Beranak Family XXL",cat:"family",description:"Untuk 15 orang",prices:{Family:2200}},
+  {name:"Bakso Beranak Family XXXL",cat:"family",description:"Untuk 20 orang",prices:{Family:3000}},
+
+  // MIE AYAM
+  {name:"Mie Ayam Biasa",cat:"mie",prices:{Porsi:100}},
+  {name:"Mie Ayam Bakso L",cat:"mie",prices:{Porsi:130}},
+  {name:"Mie Ayam Bakso Tahu",cat:"mie",prices:{Porsi:140}},
+  {name:"Mie Ayam Bakso Telur",cat:"mie",prices:{Porsi:140}},
+  {name:"Mie Ayam Komplit XL",cat:"mie",prices:{Porsi:180}},
+
+  // ADD ON
+  {name:"Tambah Nasi",cat:"addon",prices:{Porsi:20}},
+  {name:"Tambah Mie",cat:"addon",prices:{Porsi:30}},
+  {name:"Tambah Tetelan",cat:"addon",prices:{Porsi:40}},
+
+  // MINUMAN
+  {name:"Teh Panas",cat:"minuman",prices:{Porsi:25}},
+  {name:"Teh Es / Dingin",cat:"minuman",prices:{Porsi:30}},
+  {name:"Lemon Panas",cat:"minuman",prices:{Porsi:20}},
+  {name:"Lemon Es / Dingin",cat:"minuman",prices:{Porsi:30}},
+  {name:"Teh Susu Panas",cat:"minuman",prices:{Porsi:30}},
+  {name:"Teh Susu Dingin",cat:"minuman",prices:{Porsi:35}},
+  {name:"Lemon Susu Panas",cat:"minuman",prices:{Porsi:30}},
+  {name:"Lemon Susu Dingin",cat:"minuman",prices:{Porsi:35}},
+  {name:"Es Bandung Panas",cat:"minuman",prices:{Porsi:30}},
+  {name:"Es Bandung Dingin",cat:"minuman",prices:{Porsi:35}},
+
+  // ASIAN KITCHEN
+  {name:"Dumpling Chili Oil",cat:"asian",description:"Dumpling isi ayam dan udang yang juicy disiram chili oil aromatik pedas gurih.",prices:{Porsi:200}},
+  {name:"Dimsum Rice Paper Bakar",cat:"asian",description:"Renyah di luar, lembut di dalam dengan nori dan saus cocol spesial. Isi 3.",prices:{Porsi:140}},
+  {name:"Dumpling Kuah",cat:"asian",description:"Dumpling lembut disajikan dalam kuah kaldu gurih hangat dengan taburan bawang segar.",prices:{Porsi:230}},
+  {name:"Wonton Chili Oil",cat:"asian",description:"Pangsit wonton lembut dengan chili oil pedas gurih, daun bawang dan wijen sangrai.",prices:{Porsi:220}},
+  {name:"Wonton Kuah",cat:"asian",description:"Pangsit wonton lembut dalam kuah kaldu hangat gurih ditaburi bawang dan daun segar.",prices:{Porsi:230}}
+];
+
+let cart = [];
+
+function showCategory(cat,button) {
+  document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  renderMenu(cat);
+}
+
+function renderMenu(category="all") {
+  const menu = document.getElementById("menu");
+  menu.innerHTML = "";
+
+  products.forEach((p,index)=>{
+    if(category!=="all" && p.cat!==category) return;
+
+    const keys = Object.keys(p.prices);
+    const options = keys.map(k=>
+      `<option value="${k}">${k} - ${p.prices[k]} LE</option>`
+    ).join("");
+
+    const card = document.createElement("div");
+    card.className="card";
+    card.innerHTML=`
+      <h3>${p.name}</h3>
+      <p>${p.description || "Nikmati hidangan favorit dari Bakso Galaxy."}</p>
+      <label>Pilih ukuran / pilihan</label>
+      <select id="variant-${index}" onchange="updatePrice(${index})">${options}</select>
+      <div class="price" id="price-${index}">${p.prices[keys[0]]} LE</div>
+      <label>Jumlah</label>
+      <input type="number" min="1" value="1" id="qty-${index}">
+      <button class="add-btn" onclick="addToCart(${index})">+ Tambah Pesanan</button>
+    `;
+    menu.appendChild(card);
+  });
+}
+
+function updatePrice(index) {
+  const p=products[index];
+  const v=document.getElementById("variant-"+index).value;
+  document.getElementById("price-"+index).innerText=p.prices[v]+" LE";
+}
+
+function addToCart(index) {
+  const p=products[index];
+  const variant=document.getElementById("variant-"+index).value;
+  const qty=parseInt(document.getElementById("qty-"+index).value);
+
+  if(!Number.isInteger(qty)||qty<1) {
+    alert("Masukkan jumlah yang benar.");
+    return;
+  }
+
+  const key=p.name+"-"+variant;
+  const existing=cart.find(item=>item.key===key);
+
+  if(existing) existing.qty+=qty;
+  else cart.push({
+    key,
+    name:p.name,
+    variant,
+    price:p.prices[variant],
+    qty,
+    cat:p.cat
+  });
+
+  renderCart();
+  alert(p.name+" berhasil ditambahkan!");
+}
+
+function renderCart() {
+  const area=document.getElementById("cartItems");
+  area.innerHTML="";
+
+  if(cart.length===0) {
+    area.innerHTML='<p class="note">Belum ada pesanan.</p>';
+  }
+
+  cart.forEach((item,i)=>{
+    const div=document.createElement("div");
+    div.className="cart-item";
+    div.innerHTML=`
+      <div>
+        <strong>${item.name}</strong><br>
+        ${item.variant} × ${item.qty}<br>
+        ${item.price*item.qty} LE
+      </div>
+      <button class="remove" onclick="removeItem(${i})">Hapus</button>
+    `;
+    area.appendChild(div);
+  });
+
+  document.getElementById("total").innerText=
+    "Total: "+cart.reduce((s,i)=>s+i.price*i.qty,0)+" LE";
+}
+
+function removeItem(i) {
+  cart.splice(i,1);
+  renderCart();
+}
+
+function goToForm() {
+  if(cart.length===0) {
+    alert("Silakan pilih menu terlebih dahulu.");
+    return;
+  }
+  document.getElementById("orderForm").classList.remove("hidden");
+  document.getElementById("orderForm").scrollIntoView({behavior:"smooth"});
+}
+
+function changeOrderType() {
+  const type=document.getElementById("orderType").value;
+  document.getElementById("arrivalBox").classList.toggle("hidden",type!=="Dine in");
+  document.getElementById("pickupBox").classList.toggle("hidden",type!=="Takeaway");
+  document.getElementById("addressBox").classList.toggle("hidden",type!=="Uber / Tawseel");
+
+  document.getElementById("arrivalTime").required=type==="Dine in";
+  document.getElementById("pickupTime").required=type==="Takeaway";
+
+  ["emara","street","building","emaraBuilding","floor"].forEach(id=>{
+    document.getElementById(id).required=type==="Uber / Tawseel";
+  });
+}
+
+function makeMessage(items,customer) {
+  const total=items.reduce((s,i)=>s+i.price*i.qty,0);
+  let msg="*PESANAN BAKSO GALAXY KANG ASEP HAY ASYIR*%0A%0A";
+
+  msg+="*DATA PELANGGAN*%0A";
+  msg+="Nama: "+encodeURIComponent(customer.name)+"%0A";
+  msg+="Telepon Mesir: "+encodeURIComponent(customer.phone)+"%0A";
+  msg+="WhatsApp: "+encodeURIComponent(customer.whatsapp)+"%0A";
+  msg+="Jenis pesanan: "+encodeURIComponent(customer.type)+"%0A";
+
+  if(customer.time) msg+="Waktu: "+encodeURIComponent(customer.time)+"%0A";
+
+  if(customer.type==="Uber / Tawseel") {
+    msg+="Alamat: "+encodeURIComponent(customer.address)+"%0A";
+  }
+
+  msg+="Pembayaran: "+encodeURIComponent(customer.payment)+"%0A%0A";
+  msg+="*DAFTAR PESANAN*%0A";
+
+  items.forEach((item,i)=>{
+    msg+=(i+1)+". "+encodeURIComponent(item.name)+" ("+
+      encodeURIComponent(item.variant)+") x "+item.qty+
+      " = "+(item.price*item.qty)+" LE%0A";
+  });
+
+  msg+="%0A*TOTAL: "+total+" LE*%0A";
+
+  if(customer.notes) {
+    msg+="Catatan: "+encodeURIComponent(customer.notes)+"%0A";
+  }
+
+  return msg;
+}
+
+document.getElementById("customerForm").addEventListener("submit",function(e) {
+  e.preventDefault();
+
+  if(cart.length===0) {
+    alert("Keranjang masih kosong.");
+    return;
+  }
+
+  const type=document.getElementById("orderType").value;
+  const time=type==="Dine in"
+    ? document.getElementById("arrivalTime").value
+    : type==="Takeaway"
+      ? document.getElementById("pickupTime").value
+      : "";
+
+  const address=[
+    document.getElementById("emara").value,
+    document.getElementById("street").value,
+    "Nomor syakoh: "+document.getElementById("building").value,
+    "Nomor syakoh imaro: "+document.getElementById("emaraBuilding").value,
+    document.getElementById("floor").value,
+    document.getElementById("details").value
+  ].filter(Boolean).join(", ");
+
+  const customer={
+    name:document.getElementById("customerName").value,
+    phone:document.getElementById("phone").value,
+    whatsapp:document.getElementById("whatsapp").value,
+    type,
+    time,
+    address,
+    payment:document.getElementById("payment").value,
+    notes:document.getElementById("notes").value
+  };
+
+  const baksoItems=cart.filter(i=>i.cat!=="asian");
+  const asianItems=cart.filter(i=>i.cat==="asian");
+
+  const results=document.getElementById("waResults");
+  results.innerHTML="";
+
+  function addWhatsAppButton(items,number,label) {
+    if(items.length===0) return;
+    const message=makeMessage(items,customer);
+    const link=document.createElement("a");
+    link.className="wa-btn";
+    link.target="_blank";
+    link.rel="noopener";
+    link.href="https://wa.me/"+number+"?text="+message;
+    link.textContent=label;
+    results.appendChild(link);
+  }
+
+  addWhatsAppButton(
+    baksoItems,
+    WA_BAKSO,
+    "Kirim Pesanan Bakso & Mie Ayam"
+  );
+
+  addWhatsAppButton(
+    asianItems,
+    WA_ASIAN,
+    "Kirim Pesanan Asian Kitchen"
+  );
+
+  results.scrollIntoView({behavior:"smooth"});
+  alert("Data pesanan siap dikirim. Tekan tombol WhatsApp yang sesuai.");
+});
+
+renderMenu();
+</script>
+</body>
+</html>
